@@ -12,6 +12,7 @@ import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import UserManagementPage from './pages/admin/UserManagementPage';
+import AdminEnquetesPage from './pages/admin/AdminEnquetesPage';  // Adicione esta importação
 
 // Componente para rotas protegidas
 const ProtectedRoute = ({ children }) => {
@@ -76,6 +77,14 @@ export default function AppRoutes() {
         element={
           <AdminRoute>
             <UserManagementPage />
+          </AdminRoute>
+        } 
+      />
+      <Route 
+        path="/admin/enquetes" 
+        element={
+          <AdminRoute>
+            <AdminEnquetesPage />
           </AdminRoute>
         } 
       />
