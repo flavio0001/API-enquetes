@@ -74,6 +74,51 @@ export function AuthProvider({ children }) {
     delete api.defaults.headers.Authorization;
   }
 
+  // Função para atualizar informações do usuário no contexto
+  function updateUserInfo(userData) {
+    setUser(prevUser => ({
+      ...prevUser,
+      ...userData
+    }));
+    
+    // Atualizar também no localStorage
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    localStorage.setItem('user', JSON.stringify({
+      ...storedUser,
+      ...userData
+    }));
+  }
+
+  // Função para fazer upload da imagem de perfil
+  async function uploadProfileImage(file) {
+    try {
+      setLoading(true);
+      
+      const formData = new FormData();
+      formData.append('profileImage', file);
+      
+      const response = await api.post('/api/users/profile/image', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      
+      // Atualizar usuário com a nova imagem
+      const profileImage = response.data.profileImage;
+      updateUserInfo({ profileImage });
+      
+      return { success: true, profileImage };
+    } catch (error) {
+      console.error('Erro ao fazer upload da imagem:', error);
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Erro ao fazer upload da imagem'
+      };
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <AuthContext.Provider 
       value={{ 
@@ -82,7 +127,9 @@ export function AuthProvider({ children }) {
         logout, 
         register, 
         loading, 
-        isAuthenticated: !!user 
+        isAuthenticated: !!user,
+        updateUserInfo,
+        uploadProfileImage
       }}
     >
       {children}

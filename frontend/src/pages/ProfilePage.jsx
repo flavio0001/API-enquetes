@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import Button from '../components/ui/Button';
@@ -9,7 +9,8 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 export default function ProfilePage() {
-  const { user, updateUserInfo } = useAuth();
+  const { user, updateUserInfo, uploadProfileImage } = useAuth();
+  const fileInputRef = useRef(null);
   
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,6 +25,7 @@ export default function ProfilePage() {
   const [updateError, setUpdateError] = useState('');
   const [updateSuccess, setUpdateSuccess] = useState('');
   const [updating, setUpdating] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -109,6 +111,41 @@ export default function ProfilePage() {
     }
   };
 
+  const handleImageClick = () => {
+    // Disparar o clique no input de arquivo quando a imagem/avatar for clicado
+    fileInputRef.current.click();
+  };
+
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Verificar se o arquivo é uma imagem
+    if (!file.type.startsWith('image/')) {
+      setUpdateError('O arquivo selecionado não é uma imagem válida.');
+      return;
+    }
+
+    try {
+      setUploadingImage(true);
+      setUpdateError('');
+      setUpdateSuccess('');
+
+      const result = await uploadProfileImage(file);
+      
+      if (result.success) {
+        setUpdateSuccess('Imagem de perfil atualizada com sucesso!');
+      } else {
+        setUpdateError(result.message || 'Erro ao atualizar a imagem de perfil.');
+      }
+    } catch (err) {
+      console.error('Erro ao fazer upload da imagem:', err);
+      setUpdateError('Erro ao fazer upload da imagem. Tente novamente.');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   if (loading) {
     return (
       <Layout>
@@ -142,85 +179,119 @@ export default function ProfilePage() {
               </div>
             )}
             
-            {editingProfile ? (
-              <form onSubmit={handleUpdateProfile}>
-                {updateError && (
-                  <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
-                    <p className="text-red-700">{updateError}</p>
-                  </div>
-                )}
-                
-                <FormField
-                  label="Nome de usuário"
-                  id="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
+            <div className="flex items-start mb-6">
+              {/* Imagem do perfil */}
+              <div className="mr-6 relative">
+                <div 
+                  className="w-24 h-24 rounded-full cursor-pointer relative overflow-hidden bg-gray-200 flex items-center justify-center"
+                  onClick={handleImageClick}
+                >
+                  {uploadingImage ? (
+                    <Spinner size="md" />
+                  ) : user?.profileImage ? (
+                    <img 
+                      src={user.profileImage} 
+                      alt={`${user.username}`} 
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="text-4xl text-gray-400">
+                      {user?.username?.charAt(0).toUpperCase() || "U"}
+                    </div>
+                  )}
+                </div>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  className="hidden"
+                  accept="image/*"
+                  onChange={handleImageChange}
                 />
-                
-                <div className="mt-6">
-                  <h3 className="text-lg font-medium text-gray-800 mb-3">Alterar senha (opcional)</h3>
-                  
-                  <FormField
-                    label="Senha atual"
-                    type="password"
-                    id="currentPassword"
-                    value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
-                  />
-                  
-                  <FormField
-                    label="Nova senha"
-                    type="password"
-                    id="newPassword"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                  />
-                  
-                  <FormField
-                    label="Confirmar nova senha"
-                    type="password"
-                    id="confirmPassword"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                  />
-                </div>
-                
-                <div className="mt-6 flex justify-end space-x-3">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => setEditingProfile(false)}
-                  >
-                    Cancelar
-                  </Button>
-                  <Button
-                    type="submit"
-                    disabled={updating}
-                  >
-                    {updating ? <Spinner size="sm" className="mr-2" /> : null}
-                    {updating ? 'Salvando...' : 'Salvar alterações'}
-                  </Button>
-                </div>
-              </form>
-            ) : (
-              <div>
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="text-gray-700"><strong>Nome:</strong> {user?.username}</p>
-                    <p className="text-gray-700"><strong>Email:</strong> {user?.email}</p>
-                    <p className="text-gray-700"><strong>Tipo de conta:</strong> {user?.role || 'Usuário'}</p>
-                  </div>
-                  
-                  <Button
-                    onClick={() => setEditingProfile(true)}
-                    variant="outline"
-                  >
-                    Editar perfil
-                  </Button>
+                <div className="text-xs text-gray-500 mt-2 text-center">
+                  Clique para alterar
                 </div>
               </div>
-            )}
+
+              {editingProfile ? (
+                <form onSubmit={handleUpdateProfile} className="flex-1">
+                  {updateError && (
+                    <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                      <p className="text-red-700">{updateError}</p>
+                    </div>
+                  )}
+                  
+                  <FormField
+                    label="Nome de usuário"
+                    id="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                  />
+                  
+                  <div className="mt-6">
+                    <h3 className="text-lg font-medium text-gray-800 mb-3">Alterar senha (opcional)</h3>
+                    
+                    <FormField
+                      label="Senha atual"
+                      type="password"
+                      id="currentPassword"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                    />
+                    
+                    <FormField
+                      label="Nova senha"
+                      type="password"
+                      id="newPassword"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                    />
+                    
+                    <FormField
+                      label="Confirmar nova senha"
+                      type="password"
+                      id="confirmPassword"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+                  </div>
+                  
+                  <div className="mt-6 flex justify-end space-x-3">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setEditingProfile(false)}
+                    >
+                      Cancelar
+                    </Button>
+                    <Button
+                      type="submit"
+                      disabled={updating}
+                    >
+                      {updating ? <Spinner size="sm" className="mr-2" /> : null}
+                      {updating ? 'Salvando...' : 'Salvar alterações'}
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <div className="flex-1">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-gray-700"><strong>Nome:</strong> {user?.username}</p>
+                      <p className="text-gray-700"><strong>Email:</strong> {user?.email}</p>
+                      <p className="text-gray-700"><strong>Tipo de conta:</strong> {user?.role || 'Usuário'}</p>
+                    </div>
+                    
+                    <Button
+                      onClick={() => setEditingProfile(true)}
+                      variant="outline"
+                    >
+                      Editar perfil
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
         

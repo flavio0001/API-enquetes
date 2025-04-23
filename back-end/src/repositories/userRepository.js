@@ -1,5 +1,4 @@
 import { prisma } from '../config/database.js';
-
 /**
  * Repositório para operações de banco de dados relacionadas a usuários
  */
@@ -20,7 +19,6 @@ export class UserRepository {
       }
     });
   }
-
   /**
    * Busca um usuário pelo email
    * @param {string} email - Email do usuário
@@ -33,7 +31,6 @@ export class UserRepository {
       include: includeUserType ? { tipo: true } : undefined
     });
   }
-
   /**
    * Busca um usuário pelo nome de usuário
    * @param {string} username - Nome de usuário
@@ -44,7 +41,6 @@ export class UserRepository {
       where: { username }
     });
   }
-
   /**
    * Busca um tipo de usuário pelo nome
    * @param {string} nome - Nome do tipo de usuário
@@ -55,7 +51,6 @@ export class UserRepository {
       where: { nome }
     });
   }
-
   /**
    * Cria um novo usuário
    * @param {Object} userData - Dados do usuário para criar
@@ -66,7 +61,6 @@ export class UserRepository {
       data: userData
     });
   }
-
   /**
    * Lista todos os usuários com seus tipos
    * @returns {Promise<Array>} - Lista de usuários
@@ -77,6 +71,7 @@ export class UserRepository {
         id: true,
         username: true,
         email: true,
+        profileImage: true,
         ativo: true,
         tipo: { select: { nome: true } },
         createdAt: true,
@@ -85,7 +80,6 @@ export class UserRepository {
       orderBy: { username: "asc" }
     });
   }
-
   /**
    * Atualiza o tipo de um usuário
    * @param {number} userId - ID do usuário
@@ -98,7 +92,6 @@ export class UserRepository {
       data: { tipoId }
     });
   }
-
   /**
    * Busca um usuário pelo ID
    * @param {number} id - ID do usuário
@@ -111,7 +104,6 @@ export class UserRepository {
       include: includeUserType ? { tipo: true } : undefined
     });
   }
-
   /**
    * Atualiza os dados de um usuário
    * @param {number} id - ID do usuário
@@ -126,5 +118,4 @@ export class UserRepository {
     });
   }
 }
-
 export default new UserRepository();

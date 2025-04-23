@@ -21,8 +21,7 @@ export default function Header() {
               Sistema de Enquetes
             </Link>
           </div>
-
-          <nav className="flex space-x-4">
+          <nav className="flex items-center space-x-4">
             <Link to="/" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md">
               Início
             </Link>
@@ -39,8 +38,23 @@ export default function Header() {
                   </Link>
                 )}
                 
-                <Link to="/profile" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md">
-                  Perfil ({user?.username})
+                <Link to="/profile" className="flex items-center text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md">
+                  <div className="w-8 h-8 rounded-full mr-2 overflow-hidden bg-gray-200 flex items-center justify-center">
+                    {user?.profileImage ? (
+                      <img 
+                        src={user.profileImage} 
+                        alt={user.username}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-gray-600 font-medium">
+                        {user?.username?.charAt(0).toUpperCase() || "U"}
+                      </span>
+                    )}
+                  </div>
+                  <span>
+                    {user?.username}
+                  </span>
                 </Link>
                 <Button
                   variant="outline"

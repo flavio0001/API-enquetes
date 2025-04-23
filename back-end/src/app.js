@@ -6,8 +6,10 @@ import userRoutes from './routes/userRoutes.js';
 import enqueteRoutes from './routes/enqueteRoutes.js';
 import denunciaRoutes from './routes/denunciaRoutes.js';
 import comentarioRoutes from './routes/comentarioRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import { rateLimiter } from './middlewares/rateLimiter.js';
 import { iniciarJobsEnquete } from './jobs/enqueteStatusJob.js';
+import path from 'path';
 
 const app = express();
 
@@ -27,11 +29,14 @@ app.use(rateLimiter);
 // Parser para JSON
 app.use(express.json({ limit: '1mb' }));
 
+
+app.use('/public', express.static(path.resolve('public')));
 // Rotas principais da API
 app.use('/api/users', userRoutes);
 app.use('/api/enquetes', enqueteRoutes);
 app.use('/api/denuncias', denunciaRoutes);
 app.use('/api/comentarios', comentarioRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Rota de saúde para monitoramento
 app.get('/health', (req, res) => {

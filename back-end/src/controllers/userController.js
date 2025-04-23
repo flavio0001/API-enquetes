@@ -2,6 +2,8 @@ import userService from '../services/userService.js';
 import { AppError } from '../utils/errors/AppError.js';
 import { validateUserRegistration, validateLogin, validateRoleUpdate } from '../utils/validators/userValidator.js';
 import bcrypt from 'bcrypt';
+import path from 'path';
+import fs from 'fs';
 
 /**
  * Controller para gerenciar requisições relacionadas a usuários
@@ -118,20 +120,70 @@ export class UserController {
   }
 
   /**
+   * Atualiza o status de um usuário (ativo/inativo)
+   * @param {Request} req - Objeto de requisição Express
+   * @param {Response} res - Objeto de resposta Express
+   * @param {Function} next - Função next do Express
+   */
+  async updateStatus(req, res, next) {
+    try {
+      // Verifica se o usuário tem permissão de administrador
+      if (req.user.tipoNome !== 'ADMINISTRADOR') {
+        return res.status(403).json({ message: 'Acesso negado. Permissão de administrador necessária.' });
+      }
+
+      const userId = parseInt(req.params.id);
+      const { ativo } = req.body;
+
+      // Valida os dados de entrada
+      if (typeof ativo !== 'boolean') {
+        return res.status(400).json({ 
+          message: 'Erro de validação', 
+          errors: ['O campo ativo deve ser um booleano (true/false)']
+        });
+      }
+
+      // Impede que o administrador desative seu próprio usuário
+      if (userId === req.user.id && !ativo) {
+        return res.status(400).json({
+          message: 'Não é possível desativar seu próprio usuário.'
+        });
+      }
+
+      const result = await userService.updateUserStatus(userId, ativo);
+      return res.status(200).json(result);
+    } catch (error) {
+      if (error instanceof AppError) {
+        return res.status(error.statusCode).json({ message: error.message });
+      }
+      next(error);
+    }
+  }
+
+  /**
    * Obtém o perfil do usuário atual
    * @param {Request} req - Objeto de requisição Express
    * @param {Response} res - Objeto de resposta Express
    */
-  getProfile(req, res) {
-    // Utiliza os dados do middleware de autenticação
-    const { id, username, tipoNome } = req.user;
-    
-    return res.status(200).json({
-      id,
-      username,
-      role: tipoNome,
-      isAdmin: tipoNome === 'ADMINISTRADOR'
-    });
+  async getProfile(req, res, next) {
+    try {
+      const userId = parseInt(req.user.id);
+      const user = await userService.findUserById(userId);
+      
+      return res.status(200).json({
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        role: user.tipo.nome,
+        isAdmin: user.tipo.nome === 'ADMINISTRADOR',
+        profileImage: user.profileImage
+      });
+    } catch (error) {
+      if (error instanceof AppError) {
+        return res.status(error.statusCode).json({ message: error.message });
+      }
+      next(error);
+    }
   }
 
   /**
@@ -181,11 +233,62 @@ export class UserController {
           id: updatedUser.id,
           username: updatedUser.username,
           email: updatedUser.email,
+          profileImage: updatedUser.profileImage,
           role: updatedUser.tipo.nome,
           isAdmin: updatedUser.tipo.nome === 'ADMINISTRADOR'
         }
       });
     } catch (error) {
+      if (error instanceof AppError) {
+        return res.status(error.statusCode).json({ message: error.message });
+      }
+      next(error);
+    }
+  }
+
+  /**
+   * Atualiza a imagem de perfil do usuário
+   * @param {Request} req - Objeto de requisição Express
+   * @param {Response} res - Objeto de resposta Express
+   * @param {Function} next - Função next do Express
+   */
+  async updateProfileImage(req, res, next) {
+    try {
+      const userId = parseInt(req.user.id);
+      
+      if (!req.file) {
+        return res.status(400).json({ message: 'Nenhuma imagem enviada.' });
+      }
+
+      // Obtém o usuário para verificar se já tinha uma imagem
+      const user = await userService.findUserById(userId);
+      
+      // Se o usuário já tinha uma imagem, exclui a antiga
+      if (user.profileImage) {
+        const oldImagePath = path.resolve(user.profileImage.replace('/public/', 'public/'));
+        if (fs.existsSync(oldImagePath)) {
+          fs.unlinkSync(oldImagePath);
+        }
+      }
+      
+      // Caminho da imagem que será salvo no banco de dados
+      const imagePath = `/public/uploads/profile/${req.file.filename}`;
+      
+      // Atualiza o usuário com o novo caminho da imagem
+      const updatedUser = await userService.updateProfile(userId, {
+        profileImage: imagePath
+      });
+
+      return res.status(200).json({
+        message: 'Imagem de perfil atualizada com sucesso!',
+        profileImage: imagePath
+      });
+    } catch (error) {
+      // Se houver erro, remove o arquivo se ele foi enviado
+      if (req.file) {
+        fs.unlinkSync(req.file.path);
+      }
+      
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
       }

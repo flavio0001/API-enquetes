@@ -107,6 +107,7 @@ export class UserService {
         id: user.id,
         username: user.username,
         email: user.email,
+        profileImage: user.profileImage,
         role: user.tipo.nome,
         isAdmin
       }
@@ -167,6 +168,49 @@ export class UserService {
   }
 
   /**
+   * Atualiza o status (ativo/inativo) de um usuário
+   * @param {number} userId - ID do usuário
+   * @param {boolean} ativo - Novo status do usuário
+   * @returns {Promise<Object>} - Mensagem de sucesso
+   */
+  async updateUserStatus(userId, ativo) {
+    // Validação do ID
+    userId = parseInt(userId);
+    if (isNaN(userId)) {
+      throw new AppError('ID de usuário inválido.', 400);
+    }
+
+    // Validação do status
+    if (typeof ativo !== 'boolean') {
+      throw new AppError('Status inválido. Deve ser um valor booleano.', 400);
+    }
+
+    // Verifica se o usuário existe
+    const user = await this.repository.findById(userId);
+    if (!user) {
+      throw new AppError('Usuário não encontrado.', 404);
+    }
+
+    // Se o usuário já tem esse status, não faz nada
+    if (user.ativo === ativo) {
+      return { 
+        message: `Usuário já está ${ativo ? 'ativo' : 'inativo'}.`,
+        userId,
+        ativo
+      };
+    }
+
+    // Atualiza o status do usuário
+    await this.repository.updateUser(userId, { ativo });
+
+    return { 
+      message: `Status do usuário atualizado para ${ativo ? 'ativo' : 'inativo'} com sucesso!`,
+      userId,
+      ativo
+    };
+  }
+
+  /**
    * Busca um usuário pelo ID com seu tipo
    * @param {number} userId - ID do usuário
    * @returns {Promise<Object>} - Usuário encontrado
@@ -221,6 +265,11 @@ export class UserService {
     // Se tiver nova senha, criptografa
     if (userData.password) {
       updateData.password = await bcrypt.hash(userData.password, SALT_ROUNDS);
+    }
+
+    // Se tiver imagem de perfil, adiciona
+    if (userData.profileImage !== undefined) {
+      updateData.profileImage = userData.profileImage;
     }
 
     // Atualiza o usuário

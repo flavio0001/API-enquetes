@@ -22,6 +22,7 @@ model User {
   username     String        @unique
   email        String        @unique
   password     String
+  profileImage String?       // Campo para armazenar a URL da imagem de perfil
   tipoId       Int
   ativo        Boolean       @default(true)
   tipo         TipoUsuario   @relation(fields: [tipoId], references: [id], onDelete: Cascade)
