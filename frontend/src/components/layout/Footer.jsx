@@ -14,14 +14,14 @@ export default function Footer() {
           <div className="mt-4 md:mt-0">
             <ul className="flex space-x-4">
               <li>
-                <a href="#" className="text-gray-600 hover:text-blue-600">
+                <Link to="/termos" className="text-gray-600 hover:text-blue-600">
                   Termos de Uso
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-600 hover:text-blue-600">
+                <Link to="/privacidade" className="text-gray-600 hover:text-blue-600">
                   Privacidade
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/contato" className="text-gray-600 hover:text-blue-600">

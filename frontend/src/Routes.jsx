@@ -11,6 +11,8 @@ import CreateEnquetePage from './pages/CreateEnquetePage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ContactPage from './pages/ContactPage';
+import TermsPage from './pages/TermsPage';
+import PrivacyPage from './pages/PrivacyPage';
 import Layout from './components/layout/Layout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import UserManagementPage from './pages/admin/UserManagementPage';
@@ -91,6 +93,8 @@ export default function AppRoutes() {
         } 
       />
       
+      <Route path="/termos" element={<Layout><TermsPage /></Layout>} />
+      <Route path="/privacidade" element={<Layout><PrivacyPage /></Layout>} />
       <Route path="/contato" element={<Layout><ContactPage /></Layout>} />
       <Route path="*" element={<Layout><NotFoundPage /></Layout>} />
     </Routes>
