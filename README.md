@@ -90,7 +90,19 @@ frontend/src/
 | POST | `/api/denuncias` | Denunciar conteúdo |
 | GET | `/api/admin/stats` | Estatísticas (administrador) |
 
-## Como rodar localmente
+## Como rodar com Docker (recomendado)
+
+Com Docker instalado, um comando sobe banco, backend e frontend:
+
+
+
+- Interface: http://localhost:3001
+- API: http://localhost:8000
+
+As migrações e os tipos de usuário são criados automaticamente na
+primeira subida. Para parar: .
+
+## Como rodar localmente (sem Docker)
 
 Pré-requisitos: Node.js e um banco MySQL disponível.
 
@@ -243,7 +255,6 @@ ok 16 - login valido retorna token e dados sem senha
 
 - Ampliar os testes para comentários, denúncias e frontend.
 - Demonstração online com usuário de teste.
-- Docker Compose para subir todo o ambiente com um comando.
 - Documentação interativa da API (Swagger).
 - Melhorias de acessibilidade na interface.
 

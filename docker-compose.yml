@@ -1,0 +1,53 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: enquetes_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-enquetes-root}
+      MYSQL_DATABASE: api_enquetes
+      MYSQL_USER: enquetes
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-enquetes}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-enquetes-root}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./back-end
+    container_name: enquetes_backend
+    restart: unless-stopped
+    command: sh -c "npx prisma migrate deploy && node prisma/seed.js && node index.js"
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+      DATABASE_URL: mysql://enquetes:${MYSQL_PASSWORD:-enquetes}@mysql:3306/api_enquetes
+      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-em-producao}
+      JWT_EXPIRES_IN: 1h
+      CORS_ORIGIN: http://localhost:3001
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - backend_uploads:/app/public/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_API_URL: http://localhost:8000
+    container_name: enquetes_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3001:80"
+
+volumes:
+  mysql_data:
+  backend_uploads:
