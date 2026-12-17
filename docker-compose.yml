@@ -40,7 +40,7 @@ services:
     build:
       context: ./frontend
       args:
-        REACT_APP_API_URL: http://localhost:8000
+        REACT_APP_API_URL: ""
     container_name: enquetes_frontend
     restart: unless-stopped
     depends_on:
