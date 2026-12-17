@@ -10,6 +10,7 @@ import EnqueteDetailPage from './pages/EnqueteDetailPage';
 import CreateEnquetePage from './pages/CreateEnquetePage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
+import ContactPage from './pages/ContactPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import UserManagementPage from './pages/admin/UserManagementPage';
 import AdminEnquetesPage from './pages/admin/AdminEnquetesPage';  // Adicione esta importação
@@ -89,6 +90,7 @@ export default function AppRoutes() {
         } 
       />
       
+      <Route path="/contato" element={<ContactPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
