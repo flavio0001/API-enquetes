@@ -1,5 +1,7 @@
 # API-enquetes
 
+![CI](https://github.com/flavio0001/API-enquetes/actions/workflows/ci.yml/badge.svg)
+
 Sistema completo de enquetes online: cadastro de usuários, criação de
 enquetes com opções de voto, comentários, denúncias, encerramento
 automático ao fim do prazo e painel administrativo com estatísticas.
@@ -135,9 +137,111 @@ API-enquetes/
   frontend/   interface React
 ```
 
+## Testes e qualidade
+
+O backend tem 16 testes automatizados cobrindo cadastro, login,
+criação de enquete e votação, incluindo os caminhos de erro. Eles
+rodam a cada push pelo GitHub Actions. Detalhes em
+[docs/testes.md](docs/testes.md).
+
+
+> back-end@1.0.0 test
+> node --test tests/
+
+TAP version 13
+# Subtest: criar enquete sem campos obrigatorios e recusado
+ok 1 - criar enquete sem campos obrigatorios e recusado
+  ---
+  duration_ms: 2.479768
+  ...
+# Subtest: enquete com menos de duas opcoes e recusada
+ok 2 - enquete com menos de duas opcoes e recusada
+  ---
+  duration_ms: 0.960299
+  ...
+# Subtest: enquete com data de termino no passado e recusada
+ok 3 - enquete com data de termino no passado e recusada
+  ---
+  duration_ms: 0.489323
+  ...
+# Subtest: enquete valida e criada com opcoes limpas
+ok 4 - enquete valida e criada com opcoes limpas
+  ---
+  duration_ms: 1.216014
+  ...
+# Subtest: votar em opcao inexistente e recusado
+ok 5 - votar em opcao inexistente e recusado
+  ---
+  duration_ms: 0.618917
+  ...
+# Subtest: votar em enquete encerrada e recusado
+ok 6 - votar em enquete encerrada e recusado
+  ---
+  duration_ms: 0.396705
+  ...
+# Subtest: voto novo e registrado
+ok 7 - voto novo e registrado
+  ---
+  duration_ms: 0.391748
+  ...
+# Subtest: votar de novo na mesma opcao remove o voto
+ok 8 - votar de novo na mesma opcao remove o voto
+  ---
+  duration_ms: 0.409014
+  ...
+# Subtest: trocar de opcao apaga o voto anterior e registra o novo
+ok 9 - trocar de opcao apaga o voto anterior e registra o novo
+  ---
+  duration_ms: 0.495482
+  ...
+# Subtest: cadastro sem campos obrigatorios e recusado
+ok 10 - cadastro sem campos obrigatorios e recusado
+  ---
+  duration_ms: 1.724545
+  ...
+# Subtest: cadastro com e-mail ou usuario ja em uso e recusado
+ok 11 - cadastro com e-mail ou usuario ja em uso e recusado
+  ---
+  duration_ms: 0.246659
+  ...
+# Subtest: cadastro valido cria cliente com senha criptografada
+ok 12 - cadastro valido cria cliente com senha criptografada
+  ---
+  duration_ms: 104.216511
+  ...
+# Subtest: login de usuario inexistente e recusado
+ok 13 - login de usuario inexistente e recusado
+  ---
+  duration_ms: 1.18755
+  ...
+# Subtest: login de usuario desativado e recusado
+ok 14 - login de usuario desativado e recusado
+  ---
+  duration_ms: 0.443034
+  ...
+# Subtest: login com senha errada e recusado
+ok 15 - login com senha errada e recusado
+  ---
+  duration_ms: 10.842372
+  ...
+# Subtest: login valido retorna token e dados sem senha
+ok 16 - login valido retorna token e dados sem senha
+  ---
+  duration_ms: 8.193101
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 336.364514
+
 ## Roadmap
 
-- Testes automatizados dos fluxos principais e pipeline de CI.
+- Ampliar os testes para comentários, denúncias e frontend.
 - Demonstração online com usuário de teste.
 - Docker Compose para subir todo o ambiente com um comando.
 - Documentação interativa da API (Swagger).
