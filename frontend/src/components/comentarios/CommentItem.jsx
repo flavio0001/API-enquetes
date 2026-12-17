@@ -101,19 +101,19 @@ export default function CommentItem({ comment, currentUser, onDelete, onUpdate }
           <div className="flex space-x-2">
             {!isEditing && (
               <>
-                <button 
+                <Button variant="link" size="sm" 
                   onClick={handleEdit}
                   className="text-sm text-blue-600 hover:text-blue-800"
                 >
                   Editar
-                </button>
-                <button 
+                </Button>
+                <Button variant="link" size="sm" 
                   onClick={handleDelete}
                   className="text-sm text-red-600 hover:text-red-800"
                   disabled={isDeleting}
                 >
                   {isDeleting ? 'Excluindo...' : 'Excluir'}
-                </button>
+                </Button>
               </>
             )}
           </div>

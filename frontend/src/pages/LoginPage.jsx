@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Layout from '../components/layout/Layout';
 import LoginForm from '../components/auth/LoginForm';
 import { useAuth } from '../context/AuthContext';
 
@@ -18,8 +17,7 @@ export default function LoginPage() {
   }, [isAuthenticated, navigate]);
 
   return (
-    <Layout>
-      <div className="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+          <div className="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
         <div className="px-6 py-8">
           <h2 className="text-2xl font-bold text-center text-gray-800 mb-8">
             Entrar no Sistema
@@ -43,6 +41,5 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-    </Layout>
-  );
+      );
 }

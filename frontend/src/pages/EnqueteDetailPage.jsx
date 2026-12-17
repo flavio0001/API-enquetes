@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import Layout from '../components/layout/Layout';
 import EnqueteDetails from '../components/enquetes/EnqueteDetails';
 import VotingSection from '../components/enquetes/VotingSection';
 import CommentsList from '../components/comentarios/CommentsList';
@@ -89,30 +88,25 @@ export default function EnqueteDetailPage() {
 
   if (loading) {
     return (
-      <Layout>
-        <div className="flex justify-center items-center min-h-[60vh]">
+              <div className="flex justify-center items-center min-h-[60vh]">
           <Spinner size="lg" />
         </div>
-      </Layout>
-    );
+          );
   }
 
   if (error || !enquete) {
     return (
-      <Layout>
-        <div className="bg-red-50 border-l-4 border-red-500 p-4">
+              <div className="bg-red-50 border-l-4 border-red-500 p-4">
           <p className="text-red-700">{error || 'Enquete não encontrada'}</p>
           <Link to="/enquetes" className="mt-4 inline-block">
             <Button variant="outline">Voltar para enquetes</Button>
           </Link>
         </div>
-      </Layout>
-    );
+          );
   }
 
   return (
-    <Layout>
-      <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto">
         <Link to="/enquetes" className="text-blue-600 hover:underline inline-block mb-6">
           &larr; Voltar para enquetes
         </Link>
@@ -156,6 +150,5 @@ export default function EnqueteDetailPage() {
           )}
         </div>
       </div>
-    </Layout>
-  );
+      );
 }

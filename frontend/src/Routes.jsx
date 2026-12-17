@@ -11,6 +11,7 @@ import CreateEnquetePage from './pages/CreateEnquetePage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ContactPage from './pages/ContactPage';
+import Layout from './components/layout/Layout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import UserManagementPage from './pages/admin/UserManagementPage';
 import AdminEnquetesPage from './pages/admin/AdminEnquetesPage';  // Adicione esta importação
@@ -42,17 +43,17 @@ const AdminRoute = ({ children }) => {
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/enquetes" element={<EnquetesListPage />} />
-      <Route path="/enquetes/:id" element={<EnqueteDetailPage />} />
+      <Route path="/" element={<Layout><HomePage /></Layout>} />
+      <Route path="/login" element={<Layout><LoginPage /></Layout>} />
+      <Route path="/register" element={<Layout><RegisterPage /></Layout>} />
+      <Route path="/enquetes" element={<Layout><EnquetesListPage /></Layout>} />
+      <Route path="/enquetes/:id" element={<Layout><EnqueteDetailPage /></Layout>} />
       
       <Route 
         path="/enquetes/criar" 
         element={
           <ProtectedRoute>
-            <CreateEnquetePage />
+            <Layout><CreateEnquetePage /></Layout>
           </ProtectedRoute>
         } 
       />
@@ -60,7 +61,7 @@ export default function AppRoutes() {
         path="/profile" 
         element={
           <ProtectedRoute>
-            <ProfilePage />
+            <Layout><ProfilePage /></Layout>
           </ProtectedRoute>
         } 
       />
@@ -90,8 +91,8 @@ export default function AppRoutes() {
         } 
       />
       
-      <Route path="/contato" element={<ContactPage />} />
-      <Route path="*" element={<NotFoundPage />} />
+      <Route path="/contato" element={<Layout><ContactPage /></Layout>} />
+      <Route path="*" element={<Layout><NotFoundPage /></Layout>} />
     </Routes>
   );
 }

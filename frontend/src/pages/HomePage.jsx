@@ -1,7 +1,6 @@
 // src/pages/HomePage.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Layout from '../components/layout/Layout';
 import Button from '../components/ui/Button';
 import EnqueteCarousel from '../components/enquetes/EnqueteCarousel';
 import { useAuth } from '../context/AuthContext';
@@ -10,8 +9,7 @@ export default function HomePage() {
  const { isAuthenticated } = useAuth();
  
  return (
-   <Layout>
-     <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto">
        <div className="text-center py-12">
          <h1 className="text-4xl font-bold text-gray-900 mb-4">
            Bem-vindo ao Sistema de Enquetes
@@ -73,6 +71,5 @@ export default function HomePage() {
          </div>
        </div>
      </div>
-   </Layout>
- );
+    );
 }

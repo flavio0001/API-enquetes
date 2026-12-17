@@ -1,4 +1,5 @@
 import React from 'react';
+import Button from '../ui/Button';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -28,12 +29,12 @@ export default function AdminLayout({ children }) {
               <span className="text-white mr-4">
                 Olá, {user?.username || 'Administrador'}
               </span>
-              <button
+              <Button variant="danger" size="sm"
                 onClick={logout}
                 className="px-3 py-1 bg-red-700 text-white rounded-md hover:bg-red-800"
               >
                 Sair
-              </button>
+              </Button>
             </div>
           </div>
         </div>

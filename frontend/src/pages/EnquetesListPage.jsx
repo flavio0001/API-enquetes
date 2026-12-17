@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Layout from '../components/layout/Layout';
+import Button from '../components/ui/Button';
 import EnqueteCard from '../components/enquetes/EnqueteCard';
 import Spinner from '../components/ui/Spinner';
 import api from '../services/api';
@@ -46,8 +46,7 @@ export default function EnquetesListPage() {
   };
 
   return (
-    <Layout>
-      <div className="container mx-auto">
+          <div className="container mx-auto">
         <h1 className="text-2xl font-bold text-gray-800 mb-6">
           Enquetes Disponíveis
         </h1>
@@ -74,7 +73,7 @@ export default function EnquetesListPage() {
             </div>
             {totalPages > 1 && (
               <div className="flex justify-between items-center mt-8">
-                <button
+                <Button variant="link" size="sm"
                   onClick={handlePreviousPage}
                   disabled={page === 1}
                   className={`px-4 py-2 rounded ${
@@ -84,13 +83,13 @@ export default function EnquetesListPage() {
                   }`}
                 >
                   Anterior
-                </button>
+                </Button>
                 
                 <span className="text-gray-700">
                   Página {page} de {totalPages}
                 </span>
                 
-                <button
+                <Button variant="link" size="sm"
                   onClick={handleNextPage}
                   disabled={page === totalPages}
                   className={`px-4 py-2 rounded ${
@@ -100,12 +99,11 @@ export default function EnquetesListPage() {
                   }`}
                 >
                   Próxima
-                </button>
+                </Button>
               </div>
             )}
           </>
         )}
       </div>
-    </Layout>
-  );
+      );
 }

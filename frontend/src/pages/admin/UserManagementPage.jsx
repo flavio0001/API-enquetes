@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Button from '../../components/ui/Button';
 import { Navigate } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
 import UserTable from '../../components/admin/UserTable';
@@ -112,7 +113,7 @@ export default function UserManagementPage() {
         
         {totalPages > 1 && (
           <div className="mt-6 flex justify-between items-center">
-            <button
+            <Button variant="link" size="sm"
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page === 1}
               className={`px-4 py-2 rounded ${
@@ -122,13 +123,13 @@ export default function UserManagementPage() {
               }`}
             >
               Anterior
-            </button>
+            </Button>
             
             <span className="text-gray-600">
               Página {page} de {totalPages}
             </span>
             
-            <button
+            <Button variant="link" size="sm"
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page === totalPages}
               className={`px-4 py-2 rounded ${
@@ -138,7 +139,7 @@ export default function UserManagementPage() {
               }`}
             >
               Próxima
-            </button>
+            </Button>
           </div>
         )}
       </div>

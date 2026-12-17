@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Layout from '../components/layout/Layout';
 import Button from '../components/ui/Button';
 import Spinner from '../components/ui/Spinner';
 import EnqueteCard from '../components/enquetes/EnqueteCard';
@@ -148,27 +147,22 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <Layout>
-        <div className="flex justify-center items-center min-h-[60vh]">
+              <div className="flex justify-center items-center min-h-[60vh]">
           <Spinner size="lg" />
         </div>
-      </Layout>
-    );
+          );
   }
 
   if (error) {
     return (
-      <Layout>
-        <div className="bg-red-50 border-l-4 border-red-500 p-4">
+              <div className="bg-red-50 border-l-4 border-red-500 p-4">
           <p className="text-red-700">{error}</p>
         </div>
-      </Layout>
-    );
+          );
   }
 
   return (
-    <Layout>
-      <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
           <div className="p-6">
             <h1 className="text-2xl font-bold text-gray-800 mb-4">Meu Perfil</h1>
@@ -345,6 +339,5 @@ export default function ProfilePage() {
           </div>
         )}
       </div>
-    </Layout>
-  );
+      );
 }

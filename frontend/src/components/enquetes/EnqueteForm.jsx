@@ -233,25 +233,25 @@ export default function EnqueteForm({ editMode = false, enqueteData = null }) {
                 className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 required
               />
-              <button
+              <Button variant="link" size="sm"
                 type="button"
                 onClick={() => removeOption(index)}
                 className="ml-2 p-2 text-red-600 hover:text-red-800"
                 aria-label="Remover opção"
               >
                 &times;
-              </button>
+              </Button>
             </div>
           ))}
         </div>
         
-        <button
+        <Button variant="link" size="sm"
           type="button"
           onClick={addOption}
           className="mt-3 text-blue-600 hover:text-blue-800 text-sm font-medium"
         >
           + Adicionar outra opção
-        </button>
+        </Button>
         
         <p className="mt-1 text-sm text-gray-500">
           Adicione pelo menos duas opções diferentes.

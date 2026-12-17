@@ -131,12 +131,12 @@ export default function AdminEnquetesPage() {
                         <Link to={`/enquetes/${enquete.id}`} className="text-blue-600 hover:text-blue-800">
                           Ver
                         </Link>
-                        <button
+                        <Button variant="link" size="sm"
                           onClick={() => handleDeleteEnquete(enquete.id)}
                           className="text-red-600 hover:text-red-800 ml-2"
                         >
                           Excluir
-                        </button>
+                        </Button>
                       </div>
                     </td>
                   </tr>

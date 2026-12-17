@@ -5,7 +5,15 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      },
       colors: {
+        'primary': {
+          DEFAULT: '#2563eb',
+          hover: '#1d4ed8',
+          light: '#eff6ff',
+        },
         'blue': {
           50: '#eff6ff',
           100: '#dbeafe',
